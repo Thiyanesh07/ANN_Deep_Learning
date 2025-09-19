@@ -1,203 +1,136 @@
-# ANN Deep Learning
+# ANN Deep Learning - Breast Cancer Classification
 
-A comprehensive collection of Artificial Neural Network and Deep Learning implementations using Python, TensorFlow/Keras, and PyTorch.
+A machine learning project implementing Artificial Neural Networks for breast cancer classification using the Wisconsin Breast Cancer dataset.
 
-## 📋 Table of Contents
+## 📊 Project Overview
 
-- [Overview](#overview)
-- [Features](#features)
-- [Installation](#installation)
-- [Project Structure](#project-structure)
-- [Getting Started](#getting-started)
-- [Models Implemented](#models-implemented)
-- [Datasets](#datasets)
-- [Usage Examples](#usage-examples)
-- [Results](#results)
-- [Contributing](#contributing)
-- [License](#license)
-- [Contact](#contact)
+This project focuses on binary classification of breast cancer tumors (malignant vs benign) using artificial neural networks. The implementation includes comprehensive data analysis, feature engineering, model training, and evaluation.
 
-## 🔍 Overview
-
-This repository contains implementations of various artificial neural networks and deep learning algorithms. The project focuses on building models from scratch as well as using popular frameworks to solve real-world problems in computer vision, natural language processing, and other domains.
-
-## ✨ Features
-
-- **Multiple Framework Support**: Implementations using TensorFlow/Keras, PyTorch, and NumPy
-- **Comprehensive Examples**: Step-by-step tutorials and code examples
-- **Visualization Tools**: Model architecture visualization and training metrics plotting
-- **Well-Documented Code**: Clear documentation and comments for educational purposes
-- **Performance Metrics**: Detailed analysis of model performance and comparisons
-- **Data Preprocessing**: Complete data pipeline implementations
-
-## 🛠️ Installation
-
-### Prerequisites
-
-- Python 3.7+
-- pip or conda package manager
-
-### Setup
-
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/Thiyanesh07/ANN_Deep_Learning.git
-   cd ANN_Deep_Learning
-   ```
-
-2. Create a virtual environment:
-   ```bash
-   python -m venv ann_env
-   source ann_env/bin/activate  # On Windows: ann_env\Scripts\activate
-   ```
-
-3. Install required packages:
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-## 📁 Project Structure
+## 🗂️ Repository Structure
 
 ```
 ANN_Deep_Learning/
-├── src/
-│   ├── models/
-│   │   ├── neural_networks/
-│   │   ├── cnn/
-│   │   ├── rnn/
-│   │   └── transformers/
-│   ├── data/
-│   │   ├── preprocessing/
-│   │   └── loaders/
-│   ├── utils/
-│   │   ├── visualization/
-│   │   ├── metrics/
-│   │   └── helpers/
-│   └── experiments/
-├── notebooks/
-│   ├── tutorials/
-│   └── examples/
-├── data/
-├── results/
-├── docs/
-├── tests/
-├── requirements.txt
+├── Model.ipynb           # Main ANN model implementation
+├── EDA_FE.ipynb         # Exploratory Data Analysis & Feature Engineering
+├── Visuals.ipynb        # Data visualizations and plots
+├── data (1).csv         # Wisconsin Breast Cancer dataset (569 samples)
+├── ann_model.pkl        # Trained model (saved using joblib)
+├── app.py              # (Empty - deployment placeholder)
+├── .gitignore
+├── LICENSE
 └── README.md
 ```
 
-## 🚀 Getting Started
+## 🔬 Dataset
 
-### Quick Start Example
-
-```python
-# Example: Simple Neural Network for Classification
-from src.models.neural_networks import SimpleANN
-from src.data.loaders import load_dataset
-
-# Load data
-X_train, X_test, y_train, y_test = load_dataset('iris')
-
-# Create and train model
-model = SimpleANN(input_dim=4, hidden_layers=[10, 5], output_dim=3)
-model.compile(optimizer='adam', loss='categorical_crossentropy')
-model.fit(X_train, y_train, epochs=100, validation_split=0.2)
-
-# Evaluate
-accuracy = model.evaluate(X_test, y_test)
-print(f'Test Accuracy: {accuracy:.4f}')
-```
+**Wisconsin Breast Cancer Dataset**
+- **Samples**: 569 instances
+- **Features**: 30 numerical features (computed from cell nuclei measurements)
+- **Target**: Binary classification (M = Malignant, B = Benign)
+- **Feature Categories**: 
+  - Mean values (radius, texture, perimeter, area, smoothness, etc.)
+  - Standard error values
+  - Worst values
 
 ## 🧠 Models Implemented
 
-### Neural Networks
-- [x] Perceptron
-- [x] Multi-Layer Perceptron (MLP)
-- [x] Backpropagation Algorithm
-- [ ] Radial Basis Function Networks
+### 1. Feature Selection Model
+- **Algorithm**: Random Forest Classifier
+- **Purpose**: Feature importance ranking and selection
+- **Top Features Selected**: 13 most important features
 
-### Convolutional Neural Networks
-- [x] Basic CNN
-- [x] LeNet-5
-- [x] AlexNet
-- [ ] VGG
-- [ ] ResNet
-- [ ] DenseNet
+### 2. Neural Network Model
+- **Framework**: TensorFlow/Keras
+- **Architecture**: 
+  - Input Layer: 13 features (selected via Random Forest)
+  - Hidden Layer 1: 32 neurons (ReLU activation)
+  - Hidden Layer 2: 16 neurons (ReLU activation) 
+  - Output Layer: 1 neuron (Sigmoid activation)
+- **Preprocessing**: SMOTE for class balancing, StandardScaler for normalization
+- **Training**: 50 epochs, batch size 32, 20% validation split
 
-### Recurrent Neural Networks
-- [x] Vanilla RNN
-- [x] LSTM
-- [x] GRU
-- [ ] Bidirectional LSTM
+## 📈 Model Performance
 
-### Advanced Architectures
-- [ ] Autoencoders
-- [ ] GANs
-- [ ] Transformer Networks
-- [ ] Vision Transformer (ViT)
+### ANN Classification Results:
+- **Test Accuracy**: 97.90%
+- **Training Strategy**: 
+  - Data balancing using SMOTE
+  - Feature scaling with StandardScaler
+  - Train-test split: 80-20
 
-## 📊 Datasets
+### Feature Importance (Top 5):
+1. concave points_worst (19.47%)
+2. perimeter_worst (10.73%)
+3. radius_worst (9.79%)
+4. concave points_mean (9.79%)
+5. area_worst (9.74%)
 
-- **Classification**: Iris, MNIST, CIFAR-10, Fashion-MNIST
-- **Regression**: Boston Housing, California Housing
-- **NLP**: IMDB Reviews, Reuters News
-- **Custom**: Support for custom dataset integration
+## 🛠️ Technologies Used
 
-## 💡 Usage Examples
+- **Python 3.x**
+- **TensorFlow/Keras** - Neural network implementation
+- **Scikit-learn** - Feature selection, preprocessing, metrics
+- **Pandas** - Data manipulation
+- **NumPy** - Numerical computing
+- **Matplotlib/Seaborn** - Data visualization
+- **imbalanced-learn** - SMOTE for class balancing
+- **Joblib** - Model serialization
 
-Detailed examples are available in the `notebooks/` directory:
+## 🚀 Getting Started
 
-- [Basic Neural Network Tutorial](notebooks/tutorials/01_basic_neural_network.ipynb)
-- [CNN for Image Classification](notebooks/tutorials/02_cnn_image_classification.ipynb)
-- [RNN for Text Processing](notebooks/tutorials/03_rnn_text_processing.ipynb)
-- [Transfer Learning Examples](notebooks/examples/transfer_learning.ipynb)
+### Prerequisites
+```bash
+pip install tensorflow pandas numpy scikit-learn matplotlib seaborn imbalanced-learn joblib
+```
 
-## 📈 Results
+### Running the Project
 
-| Model | Dataset | Accuracy | Training Time |
-|-------|---------|----------|---------------|
-| Simple ANN | Iris | 98.67% | 2.3s |
-| CNN | CIFAR-10 | 87.45% | 15.2min |
-| LSTM | IMDB | 89.23% | 8.7min |
+1. **Data Analysis**: Open and run `EDA_FE.ipynb`
+   - Explore dataset characteristics
+   - Perform data cleaning and feature engineering
 
-*Detailed results and model comparisons are available in the `results/` directory.*
+2. **Model Training**: Open and run `Model.ipynb`
+   - Feature selection using Random Forest
+   - ANN model training and evaluation
+   - Model saving
 
-## 🤝 Contributing
+3. **Visualizations**: Open `Visuals.ipynb`
+   - View data distributions and model performance plots
 
-Contributions are welcome! Please feel free to submit a Pull Request. For major changes, please open an issue first to discuss what you would like to change.
+## 📋 Key Implementation Details
 
-### Development Setup
+### Data Preprocessing:
+- Removal of unnecessary columns (id, unnamed columns)
+- Binary encoding of target variable (M=1, B=0)
+- Class balancing using SMOTE
+- Feature scaling using StandardScaler
 
-1. Fork the repository
-2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
+### Model Training Process:
+1. Feature importance analysis using Random Forest
+2. Selection of top 13 features
+3. Data balancing and scaling
+4. ANN architecture design and compilation
+5. Training with validation monitoring
+6. Model evaluation and metrics calculation
 
-### Code Style
+## 📊 Model Evaluation
 
-- Follow PEP 8 style guidelines
-- Add docstrings to all functions and classes
-- Include unit tests for new features
-- Update documentation as needed
+The model includes comprehensive evaluation:
+- **Confusion Matrix**: Visual representation of classification results
+- **Classification Report**: Precision, recall, F1-score for both classes
+- **Training History**: Accuracy and loss curves over epochs
+- **Feature Importance Analysis**: Understanding which features contribute most to predictions
 
 ## 📄 License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
-## 📞 Contact
+## 👤 Contact
 
 **Thiyanesh** - [@Thiyanesh07](https://github.com/Thiyanesh07)
 
 Project Link: [https://github.com/Thiyanesh07/ANN_Deep_Learning](https://github.com/Thiyanesh07/ANN_Deep_Learning)
 
-## 🙏 Acknowledgments
-
-- Thanks to the open-source community for the amazing libraries
-- Inspiration from various research papers and educational resources
-- Contributors who have helped improve this project
-
 ---
 
 ⭐ If you found this project helpful, please consider giving it a star!
-
-📚 For more detailed documentation, visit our [Wiki](https://github.com/Thiyanesh07/ANN_Deep_Learning/wiki)
